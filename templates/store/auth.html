@@ -1,0 +1,29 @@
+{% extends 'store/base.html' %}
+{% block title %}{% if mode == 'login' %}Kirish{% else %}Ro‘yxatdan o‘tish{% endif %}{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <h1>{% if mode == 'login' %}Hisobga kirish{% else %}Ro‘yxatdan o‘tish{% endif %}</h1>
+  {% if mode == 'login' %}
+  <form method="post">
+    {% csrf_token %}
+    <p><label>Telefon raqam</label><input type="tel" name="phone" placeholder="+998901234567" required></p>
+    <p><label>Parol</label><input type="password" name="password" required></p>
+    <button class="primary-btn" type="submit">Kirish</button>
+  </form>
+  {% else %}
+  <form method="post">
+    {% csrf_token %}
+    <p><label>Ism familiya</label><input type="text" name="full_name" required></p>
+    <p><label>Telefon raqam</label><input type="tel" name="phone" placeholder="+998901234567" required></p>
+    <p><label>Parol</label><input type="password" name="password" minlength="6" required></p>
+    <button class="primary-btn" type="submit">Ro‘yxatdan o‘tish</button>
+  </form>
+  {% endif %}
+  <div class="auth-divider"><span>yoki</span></div>
+  <a class="google-btn" href="{% url 'google_login' %}">
+    <span class="google-g">G</span> Google orqali davom etish
+  </a>
+  {% if mode == 'login' %}<p>Akkaunt yo‘qmi? <a href="{% url 'register' %}">Ro‘yxatdan o‘tish</a></p>
+  {% else %}<p>Akkaunt bormi? <a href="{% url 'login' %}">Kirish</a></p>{% endif %}
+</div>
+{% endblock %}

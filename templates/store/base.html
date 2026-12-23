@@ -1,0 +1,50 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Uzum Market{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+  <link rel="stylesheet" href="{% static 'store.css' %}">
+</head>
+<body>
+  <header>
+    <div class="topbar container">
+      <a class="logo" href="{% url 'home' %}"><span class="logo-mark">u</span><span>uzum market</span></a>
+      <button class="catalog-btn" id="catalogBtn" type="button">
+        <span class="catalog-icon"><i></i><i></i><i></i></span>Katalog
+      </button>
+      <form class="search" method="get" action="{% url 'home' %}">
+        <input name="q" type="search" value="{{ query }}" placeholder="Mahsulotlar va turkumlar izlash">
+        <button type="submit" aria-label="Izlash">⌕</button>
+      </form>
+      <nav class="header-actions">
+        <a href="{% if user.is_authenticated %}{% url 'favorites' %}{% else %}{% url 'login' %}{% endif %}"><span class="action-icon">♡</span><small>Sevimlilar</small></a>
+        <a href="{% url 'cart' %}"><span class="action-icon">🛒</span><small>Savat</small></a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'orders' %}"><span class="action-icon">○</span><small>Buyurtmalar</small></a>
+        {% else %}
+          <a href="{% url 'login' %}"><span class="action-icon">○</span><small>Kirish</small></a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  {% if messages %}
+    <div class="messages">
+      {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+    </div>
+  {% endif %}
+  <main class="container page-container">{% block content %}{% endblock %}</main>
+  <aside class="catalog-menu" id="catalogMenu">
+    <button class="close-menu" id="closeMenu" type="button">×</button>
+    <h3>Katalog</h3>
+    {% for category in categories %}<a href="{% url 'category' category.slug %}">{{ category.name }} <span>›</span></a>{% endfor %}
+  </aside>
+  <div class="overlay" id="overlay"></div>
+  <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

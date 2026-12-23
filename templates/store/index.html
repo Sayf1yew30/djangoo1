@@ -1,0 +1,101 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uzum Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+  <header>
+    <div class="topbar container">
+      <a class="logo" href="{% url 'home' %}" aria-label="Uzum bosh sahifa">
+        <span class="logo-mark">u</span><span>uzum market</span>
+      </a>
+      <button class="catalog-btn" id="catalogBtn">
+        <span class="catalog-icon"><i></i><i></i><i></i></span>Katalog
+      </button>
+      <form class="search" method="get" action="{% url 'home' %}">
+        <input id="searchInput" name="q" type="search" value="{{ query }}" placeholder="Mahsulotlar va turkumlar izlash">
+        <button type="submit" aria-label="Izlash">
+          <svg viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.15a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg>
+        </button>
+      </form>
+      <nav class="header-actions">
+        <a href="{% if user.is_authenticated %}{% url 'favorites' %}{% else %}{% url 'login' %}{% endif %}"><span class="action-icon">♡</span><small>Sevimlilar</small></a>
+        <a href="{% url 'cart' %}"><span class="action-icon">🛒</span><small>Savat{% if cart_count %} ({{ cart_count }}){% endif %}</small></a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'orders' %}"><span class="action-icon">○</span><small>Buyurtmalar</small></a>
+        {% else %}
+          <a href="{% url 'login' %}"><span class="action-icon">○</span><small>Kirish</small></a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="categories" aria-label="Turkumlar">
+      <a class="active" href="{% url 'home' %}">Top tovarlar</a>
+      {% for category in categories %}
+        <a href="{% url 'category' category.slug %}">{{ category.name }}</a>
+      {% endfor %}
+    </nav>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">HAVALI HAFTALIGI</p>
+        <h1>Yangi mavsumga<br>tayyorlaning</h1>
+        <p>Sevimli mahsulotlarga 30% gacha chegirma</p>
+        <button>Batafsil ko'rish <span>→</span></button>
+      </div>
+      <div class="hero-shape shape-one"></div><div class="hero-shape shape-two"></div>
+      <div class="hero-product"><div class="shoe"><div class="shoe-upper"></div><div class="shoe-sole"></div></div></div>
+    </section>
+    <section class="products-section">
+      <div class="section-heading"><h2>Ommabop mahsulotlar</h2><button>Hammasi <span>›</span></button></div>
+      <div class="product-grid" id="productGrid">
+        {% for product in products %}
+        <article class="product-card">
+          <div class="product-image">
+            <form method="post" action="{% url 'toggle_favorite' product.pk %}">
+              {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button class="heart" aria-label="Sevimlilar">♡</button>
+            </form>
+            {% if product.image %}
+              <a href="{% url 'product_detail' product.pk %}"><img src="{{ product.image.url }}" alt="{{ product.name }}"></a>
+            {% elif product.image_url %}
+              <a href="{% url 'product_detail' product.pk %}"><img src="{{ product.image_url }}" alt="{{ product.name }}"></a>
+            {% endif %}
+            {% if product.discount %}<span class="discount">-{{ product.discount }}%</span>{% endif %}
+          </div>
+          <h3 class="product-name"><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3>
+          <div class="rating"><strong>★</strong> {{ product.rating }} · {{ product.reviews }} sharh</div>
+          <div class="buy-row">
+            <div>
+              {% if product.old_price %}<span class="old-price">{{ product.old_price }} so'm</span>{% endif %}
+              <span class="price">{{ product.price }} so'm</span>
+            </div>
+            <form method="post" action="{% url 'add_to_cart' product.pk %}">
+              {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button class="cart" aria-label="Savatga qo'shish">
+                <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H7"/></svg>
+              </button>
+            </form>
+          </div>
+        </article>
+        {% empty %}
+          <p>Mahsulot topilmadi.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  <aside class="catalog-menu" id="catalogMenu">
+    <button class="close-menu" id="closeMenu">×</button><h3>Katalog</h3>
+    {% for category in categories %}<a href="{% url 'category' category.slug %}">{{ category.name }} <span>›</span></a>{% endfor %}
+  </aside>
+  <div class="overlay" id="overlay"></div>
+  <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

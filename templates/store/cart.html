@@ -1,0 +1,28 @@
+{% extends 'store/base.html' %}
+{% block title %}Savat - Uzum Market{% endblock %}
+{% block content %}
+<h1>Savat</h1>
+{% if cart %}
+<div class="cart-layout">
+  <div class="cart-items">
+    {% for item in cart %}
+    <article class="cart-item">
+      <div class="cart-thumb">
+        {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+        {% elif item.product.image_url %}<img src="{{ item.product.image_url }}" alt="{{ item.product.name }}">{% endif %}
+      </div>
+      <div class="cart-item-name"><h3>{{ item.product.name }}</h3><span>{{ item.product.price }} so'm</span></div>
+      <form method="post" action="{% url 'update_cart' item.product.pk %}">
+        {% csrf_token %}<input class="quantity" type="number" name="quantity" value="{{ item.quantity }}" min="0" max="99">
+        <button class="outline-btn" type="submit">Yangilash</button>
+      </form>
+      <strong>{{ item.subtotal }} so'm</strong>
+    </article>
+    {% endfor %}
+  </div>
+  <aside class="cart-summary"><h3>Jami</h3><div><span>Mahsulotlar:</span><strong>{{ total }} so'm</strong></div>
+    <a class="primary-btn" href="{% url 'checkout' %}">Buyurtma berish</a>
+  </aside>
+</div>
+{% else %}<div class="empty-state"><h2>Savat bo‘sh</h2><a class="primary-btn" href="{% url 'home' %}">Xaridni boshlash</a></div>{% endif %}
+{% endblock %}

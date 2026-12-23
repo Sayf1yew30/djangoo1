@@ -1,0 +1,16 @@
+{% extends 'store/base.html' %}
+{% block title %}Buyurtma berish - Uzum Market{% endblock %}
+{% block content %}
+<h1>Buyurtmani rasmiylashtirish</h1>
+<div class="checkout-layout">
+  <form method="post" class="checkout-form">
+    {% csrf_token %}
+    <label>F.I.O.<input name="full_name" required value="{{ user.get_full_name }}"></label>
+    <label>Telefon<input name="phone" required placeholder="+998"></label>
+    <label>Yetkazib berish manzili<textarea name="address" required></textarea></label>
+    <fieldset><legend>To‘lov turi</legend><label><input type="radio" name="payment" value="cash" checked> Naqd pul</label><label><input type="radio" name="payment" value="card"> Karta bilan</label></fieldset>
+    <button class="primary-btn" type="submit">Buyurtma berish</button>
+  </form>
+  <aside class="cart-summary"><h3>Buyurtma</h3>{% for item in cart %}<div><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>{{ item.subtotal }} so'm</strong></div>{% endfor %}<hr><div><span>Jami:</span><strong>{{ total }} so'm</strong></div></aside>
+</div>
+{% endblock %}

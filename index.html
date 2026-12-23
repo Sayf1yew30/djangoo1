@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uzum Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="topbar container">
+      <a class="logo" href="#" aria-label="Uzum bosh sahifa">
+        <span class="logo-mark">u</span>
+        <span>uzum market</span>
+      </a>
+      <button class="catalog-btn" id="catalogBtn">
+        <span class="catalog-icon"><i></i><i></i><i></i></span>
+        Katalog
+      </button>
+      <label class="search">
+        <input id="searchInput" type="search" placeholder="Mahsulotlar va turkumlar izlash">
+        <button aria-label="Izlash">
+          <svg viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.15a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg>
+        </button>
+      </label>
+      <nav class="header-actions">
+        <a href="#"><span class="action-icon">♡</span><small>Sevimlilar</small></a>
+        <a href="#"><span class="action-icon">↗</span><small>Buyurtmalar</small></a>
+        <a href="#"><span class="action-icon">○</span><small>Kirish</small></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="categories" aria-label="Turkumlar">
+      <a class="active" href="#">Top tovarlar</a>
+      <a href="#">Sovg'alar</a>
+      <a href="#">Elektronika</a>
+      <a href="#">Maishiy texnika</a>
+      <a href="#">Kiyim</a>
+      <a href="#">Poyabzal</a>
+      <a href="#">Aksessuarlar</a>
+      <a href="#">Go'zallik va parvarish</a>
+      <a href="#">Bolalar uchun</a>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">HAVALI HAFTALIGI</p>
+        <h1>Yangi mavsumga<br>tayyorlaning</h1>
+        <p>Sevimli mahsulotlarga 30% gacha chegirma</p>
+        <button>Batafsil ko'rish <span>→</span></button>
+      </div>
+      <div class="hero-shape shape-one"></div>
+      <div class="hero-shape shape-two"></div>
+      <div class="hero-product">
+        <div class="shoe">
+          <div class="shoe-upper"></div>
+          <div class="shoe-sole"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section">
+      <div class="section-heading">
+        <h2>Ommabop mahsulotlar</h2>
+        <button>Hammasi <span>›</span></button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </main>
+
+  <aside class="catalog-menu" id="catalogMenu">
+    <button class="close-menu" id="closeMenu">×</button>
+    <h3>Katalog</h3>
+    <a href="#">Elektronika <span>›</span></a>
+    <a href="#">Maishiy texnika <span>›</span></a>
+    <a href="#">Kiyim <span>›</span></a>
+    <a href="#">Poyabzal <span>›</span></a>
+    <a href="#">Go'zallik va parvarish <span>›</span></a>
+    <a href="#">Uy va bog' <span>›</span></a>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

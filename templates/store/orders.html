@@ -1,0 +1,8 @@
+{% extends 'store/base.html' %}
+{% block title %}Buyurtmalar - Uzum Market{% endblock %}
+{% block content %}
+<h1>Mening buyurtmalarim</h1>
+{% for order in orders %}
+<article class="order-card"><div><strong>Buyurtma #{{ order.pk }}</strong><span>{{ order.created_at|date:"d.m.Y H:i" }}</span></div><strong>{{ order.total }} so'm</strong><span class="status">{{ order.get_status_display }}</span></article>
+{% empty %}<div class="empty-state"><h2>Buyurtmalar yo‘q</h2></div>{% endfor %}
+{% endblock %}

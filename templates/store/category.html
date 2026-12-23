@@ -1,0 +1,6 @@
+{% extends 'store/base.html' %}
+{% block title %}{{ category.name }} - Uzum Market{% endblock %}
+{% block content %}
+<h1>{{ category.name }}</h1>
+<div class="product-grid">{% for product in products %}<article class="product-card"><div class="product-image">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% elif product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.name }}">{% endif %}</div><h3 class="product-name"><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3><div class="price">{{ product.price }} so'm</div></article>{% empty %}<p>Mahsulot topilmadi.</p>{% endfor %}</div>
+{% endblock %}

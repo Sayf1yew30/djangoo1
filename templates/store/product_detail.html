@@ -1,0 +1,26 @@
+{% extends 'store/base.html' %}
+{% block title %}{{ product.name }} - Uzum Market{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'home' %}">Bosh sahifa</a> / {{ product.category.name }}</div>
+<div class="detail-layout">
+  <div class="detail-image">
+    {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">
+    {% elif product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.name }}">{% endif %}
+  </div>
+  <div class="detail-info">
+    <h1>{{ product.name }}</h1>
+    <div class="rating">★ {{ product.rating }} · {{ product.reviews }} sharh</div>
+    {% if product.old_price %}<div class="detail-old">{{ product.old_price }} so'm</div>{% endif %}
+    <div class="detail-price">{{ product.price }} so'm</div>
+    <form method="post" action="{% url 'add_to_cart' product.pk %}" class="detail-form">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+      <label>Miqdor: <input type="number" name="quantity" value="1" min="1" max="99"></label>
+      <button class="primary-btn" type="submit">Savatga qo‘shish</button>
+    </form>
+    <form method="post" action="{% url 'toggle_favorite' product.pk %}">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+      <button class="outline-btn" type="submit">♡ Sevimlilarga qo‘shish</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

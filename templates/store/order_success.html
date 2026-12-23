@@ -1,0 +1,5 @@
+{% extends 'store/base.html' %}
+{% block title %}Buyurtma qabul qilindi{% endblock %}
+{% block content %}
+<div class="empty-state success-state"><div class="success-icon">✓</div><h1>Buyurtma qabul qilindi!</h1><p>Buyurtma raqami: <strong>#{{ order.pk }}</strong></p><p>Umumiy summa: <strong>{{ order.total }} so'm</strong></p><a class="primary-btn" href="{% url 'home' %}">Xaridni davom ettirish</a></div>
+{% endblock %}
